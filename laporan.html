@@ -1,0 +1,14 @@
+<script>
+const user = JSON.parse(localStorage.getItem('user'));
+if (!user) window.location = 'login-warga.html';
+
+document.getElementById('laporForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData();
+  fd.append('user_id', user.id);
+  fd.append('pesan', pesan.value);
+  const res = await fetch('api.php?action=lapor', { method:'POST', body: fd });
+  const data = await res.json();
+  alert('Keluhan berhasil dikirim!');
+});
+</script>
